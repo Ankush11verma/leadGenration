@@ -1,67 +1,84 @@
 import React from 'react'
 import Link from 'next/link'
 import { Servicebox } from '@/app/api/data'
-import { Icon } from '@iconify/react'
 import Image from 'next/image'
 
 const Services = () => {
   return (
-    <section className='bg-section dark:bg-darklight' id='services'>
-      <div className='container mx-auto max-w-6xl px-4'>
-        <div
-          className='flex gap-2 items-center justify-center'
-          data-aos='fade-up'
-          data-aos-delay='200'
-          data-aos-duration='1000'>
-          <span className='w-3 h-3 rounded-full bg-success'></span>
-          <span className='font-medium text-midnight_text text-sm dark:text-white/50'>
-            our services
-          </span>
+    <section className="relative bg-[#0B0B0F] py-32 overflow-hidden" id="services">
+
+      {/* Background Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-orange-500/10 blur-[120px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:40px_40px] opacity-20" />
+
+      <div className="container mx-auto max-w-6xl px-4 relative z-10">
+
+        {/* Section Label */}
+        <div className="flex justify-center mb-6">
+          <div className="inline-flex items-center px-5 py-2 rounded-full border border-orange-500/30  px-5 py-4 bg-gradient-to-r from-[#FF9933] to-[#138808] text-sm tracking-wide backdrop-blur-md">
+            Core Services
+          </div>
         </div>
-        <h2
-          className='sm:text-4xl text-[28px] leading-tight font-bold text-midnight_text md:text-center text-start pt-7 pb-20 md:w-4/6 w-full m-auto dark:text-white'
-          data-aos='fade-up'
-          data-aos-delay='200'
-          data-aos-duration='1000'>
-          Services specifically designed to meet your business needs
+
+        {/* Heading */}
+        <h2 className="text-4xl md:text-5xl font-bold text-center text-white max-w-3xl mx-auto leading-tight mb-20">
+          Intelligent Systems Built to
+          <span className="block text-transparent bg-clip-text  px-5 py-4 bg-gradient-to-r from-[#FF9933] to-[#138808]">
+            Scale Your Client Acquisition
+          </span>
         </h2>
-        <div className='grid md:grid-cols-12 sm:grid-cols-8 grid-cols-1 gap-7'>
+
+        {/* Services Grid */}
+        <div className="grid md:grid-cols-3 gap-10">
+
           {Servicebox.map((item, index) => (
             <div
               key={index}
-              data-aos='fade-up'
-              data-aos-delay={`${index * 200}`}
-              data-aos-duration='1000'
-              data-aos-offset='300'
-              className='col-span-4 bg-white flex flex-col justify-between items-center text-center py-14 px-7 shadow-service rounded-md gap-8 dark:bg-darkmode'>
-              <Image
-                src={item.icon}
-                alt='Service Box'
-                width={0}
-                height={0}
-                className='w-10 h-10 bg-no-repeat inline-block bg-contain'
-              />
-              <h3 className='max-w-44 mx-auto text-2xl font-bold'>
-                {item.title}
-              </h3>
-              <p className='dark:text-white/50 text-base font-normal'>
-                {item.description}
-              </p>
-              <Link
-                href='#'
-                className='hover:text-blue-700 text-lg font-medium text-primary group flex items-center'>
-                Get Started
-                <span>
-                  <Icon
-                    icon='ei:chevron-right'
-                    width='30'
-                    height='30'
-                    className=''
+              className="group relative p-10 rounded-3xl 
+              bg-white/5 backdrop-blur-xl 
+              border border-white/10 
+              hover:border-orange-500/40
+              transition-all duration-500 
+              hover:-translate-y-3"
+            >
+
+              {/* Hover Glow */}
+              <div className="absolute inset-0 rounded-3xl bg-orange-500/10 opacity-0 group-hover:opacity-100 blur-2xl transition duration-500" />
+
+              <div className="relative flex flex-col gap-6">
+
+                {/* Icon */}
+                <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/20 w-fit">
+                  <Image
+                    src={item.icon}
+                    alt="service"
+                    width={36}
+                    height={36}
                   />
-                </span>
-              </Link>
+                </div>
+
+                {/* Title */}
+                <h3 className="text-2xl font-semibold text-white">
+                  {item.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-gray-400 leading-relaxed text-sm">
+                  {item.description}
+                </p>
+
+                {/* CTA */}
+                <Link
+                  href="#"
+                  className="mt-4 inline-flex items-center gap-2 text-orange-400 font-medium transition duration-300 hover:gap-4"
+                >
+                  Explore Service →
+                </Link>
+
+              </div>
             </div>
           ))}
+
         </div>
       </div>
     </section>

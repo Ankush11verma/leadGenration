@@ -9,7 +9,7 @@ import Testimonial from '@/components/SharedComponent/Testimonial'
 // import Blog from '@/components/SharedComponent/Blog'
 import Contactform from '@/components/Home/Contact';
 export const metadata: Metadata = {
-  title: "Vayu Mantra- Lead Generation & Funnel Optimization Services",
+  title: "Lead Mantra- Lead Generation & Funnel Optimization Services",
 };
 
 export default function Home() {

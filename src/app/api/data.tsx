@@ -25,6 +25,11 @@ export const count = [
         value: "27",
         description: "Project Closed",
     },
+    {
+        icon: getImgPath("/images/counter/bag.svg"),
+        value: "27",
+        description: "Project Closed",
+    },
 ];
 
 export const Progress = [

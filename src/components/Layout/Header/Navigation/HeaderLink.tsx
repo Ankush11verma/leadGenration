@@ -24,16 +24,17 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
         href={item.href}
         className={`
           relative flex items-center gap-1
-          text-[15px] font-medium py-2
+          text-[15px] font-semibold py-2
           transition-all duration-300
+
           ${isActive
-            ? "text-orange-600"
-            : "text-slate-700 dark:text-slate-300 hover:text-orange-600"
+            ? "text-[#FF9933]" // saffron active
+            : "text-slate-700 dark:text-slate-300 hover:text-[#FF9933]"
           }
-          
+
           after:absolute after:left-0 after:-bottom-1
           after:h-[2px] after:w-0
-          after:bg-orange-600
+          after:bg-gradient-to-r after:from-[#FF9933] after:to-[#138808]
           after:transition-all after:duration-300
           hover:after:w-full
           ${isActive ? "after:w-full" : ""}
@@ -44,11 +45,12 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
         {item.submenu && (
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="1.2em"
-            height="1.2em"
+            width="1.1em"
+            height="1.1em"
             viewBox="0 0 24 24"
-            className={`transition-transform duration-300 ${submenuOpen ? "rotate-180" : ""
-              }`}
+            className={`transition-transform duration-300 ${
+              submenuOpen ? "rotate-180 text-[#138808]" : ""
+            }`}
           >
             <path
               fill="none"
@@ -66,11 +68,12 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
       {submenuOpen && item.submenu && (
         <div
           className="
-            absolute left-0 top-9 w-60
+            absolute left-0 top-10 w-60
             py-3
             bg-white dark:bg-slate-900
-            shadow-xl rounded-xl
+            shadow-2xl rounded-xl
             border border-gray-100 dark:border-slate-700
+            backdrop-blur-lg
             transition-all duration-300
           "
         >
@@ -84,9 +87,11 @@ const HeaderLink: React.FC<{ item: HeaderItem }> = ({ item }) => {
                 className={`
                   block px-5 py-2.5 text-[14px] font-medium
                   transition-all duration-300
+                  rounded-lg mx-2
+
                   ${isSubActive
-                    ? "bg-orange-500 text-white rounded-lg mx-2"
-                    : "text-slate-700 dark:text-slate-300 hover:bg-orange-50 dark:hover:bg-slate-800 hover:text-orange-600 rounded-lg mx-2"
+                    ? "bg-[#138808] text-white shadow-md"
+                    : "text-slate-700 dark:text-slate-300 hover:bg-[#FFF5E6] dark:hover:bg-slate-800 hover:text-[#FF9933]"
                   }
                 `}
               >

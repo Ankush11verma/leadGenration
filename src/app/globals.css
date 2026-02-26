@@ -147,3 +147,28 @@ body {
 .animate-marquee {
   animation: marquee 15s linear infinite;
 }
+.border-gradient {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #FF9933, #138808);
+  border-image-slice: 1;
+}
+
+@keyframes blobSlow {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes blobSlower {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob-slow {
+  animation: blobSlow 18s infinite ease-in-out;
+}
+
+.animate-blob-slower {
+  animation: blobSlower 22s infinite ease-in-out;
+}

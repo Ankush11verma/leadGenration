@@ -1,7 +1,6 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import Image from 'next/image'
-import { Progress as ProgressData } from '@/app/api/data' // Assuming Progress is correctly imported
 import { getImgPath } from '@/utils/image'
 
 const leadStats = [
@@ -11,90 +10,83 @@ const leadStats = [
   { title: "Average ROI", value: "3.2X" },
 ];
 
-
-// Define the interface for ProgressItem
-interface ProgressItem {
-  title: string
-  Progress: number
-}
-
-const Progresswork = ({ isColorMode }: { isColorMode: Boolean }) => {
-  const [progressValues, setProgressValues] = useState<ProgressItem[]>([]) // Initialize with ProgressItem[]
-  useEffect(() => {
-    // Fetch progress data or use static data (Progress array)
-    setProgressValues(ProgressData)
-  }, [])
-
+const Progresswork = () => {
   return (
-    <section
-      className={`scroll-mt-25 ${
-        isColorMode
-          ? 'dark:bg-darklight bg-section'
-          : 'dark:bg-darkmode bg-white'
-      }`}
-      id='about'>
-      <div className='container mx-auto max-w-6xl px-4'>
-        <div className='grid md:grid-cols-12 items-center gap-7'>
-          <div className='md:col-span-6'>
-            <Image
-              src={getImgPath('/images/work-progress/progress-work.png')}
-              alt='logo'
-              width={375}
-              height={0}
-              quality={100}
-              style={{ width: '100%', height: 'auto' }}
-              className='md:block hidden'
-            />
-          </div>
-          <div
-            className='md:col-span-6'
-            data-aos='fade-left'
-            data-aos-delay='200'
-            data-aos-duration='1000'>
-            <div className='flex gap-2 items-center'>
-              <span className='w-3 h-3 rounded-full bg-success'></span>
-              <span className='font-medium text-midnight_text text-sm dark:text-white/50'>
-                build everything
-              </span>
+    <section className="relative bg-[#0B0B0F] py-32 overflow-hidden">
+
+      {/* Background Glow */}
+      <div className="absolute top-0 right-0 w-[600px] h-[400px] bg-orange-500/10 blur-[120px]" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[300px] bg-orange-600/10 blur-[100px]" />
+
+      {/* Subtle Grid */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:40px_40px] opacity-20" />
+
+      <div className='container mx-auto max-w-6xl px-4 relative z-10'>
+
+        <div className='grid md:grid-cols-12 items-center gap-12'>
+
+          {/* LEFT IMAGE */}
+          <div className='md:col-span-6 hidden md:block'>
+            <div className="relative rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 p-6">
+              <Image
+                src={getImgPath('/images/work-progress/progress-work.png')}
+                alt='progress'
+                width={500}
+                height={500}
+                className="rounded-2xl"
+              />
             </div>
-            <h2 className='pt-9 pb-8 text-midnight_text font-bold dark:text-white text-4xl'>
-              Get More Leads. Close More Deals. Grow Faster.
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div className='md:col-span-6 space-y-8'>
+
+            {/* Small Label */}
+            <div className="inline-flex items-center px-5 py-2 rounded-full border border-orange-500/30  px-5 py-4 bg-gradient-to-r from-[#FF9933] to-[#138808] text-sm tracking-wide backdrop-blur-md w-fit">
+              Performance Metrics
+            </div>
+
+            {/* Heading */}
+            <h2 className='text-4xl md:text-5xl font-bold text-white leading-tight'>
+              Precision-Driven Growth.
+              <span className="block text-transparent bg-clip-text  px-5 py-4 bg-gradient-to-r from-[#FF9933] to-[#138808]">
+                Proven by Numbers.
+              </span>
             </h2>
-            <p className='text-gray dark:text-white/70 text-base font-semibold'>
-              We help businesses generate consistent, high-quality leads using conversion-focused websites and smart marketing funnels.
+
+            <p className='text-gray-400 text-lg leading-relaxed max-w-xl'>
+              Every campaign is engineered for measurable performance. 
+              Transparent metrics. Real ROI. Predictable lead flow.
             </p>
 
-            {/* <div className='block mx-auto pt-12'>
-              {progressValues.map((item, index) => (
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 gap-8 pt-6">
+              {leadStats.map((item, index) => (
                 <div
                   key={index}
-                  className='progress_bar_item flex flex-wrap mb-8'>
-                  <div className='flex-1 w-auto text-sm font-normal text-grey mb-2 dark:text-white/50'>
-                    {item.title}
+                  className="group relative p-8 rounded-2xl 
+                  bg-white/5 backdrop-blur-xl 
+                  border border-white/10 
+                  hover:border-orange-500/40
+                  transition-all duration-500 hover:-translate-y-2"
+                >
+
+                  {/* Hover Glow */}
+                  <div className="absolute inset-0 rounded-2xl bg-orange-500/10 opacity-0 group-hover:opacity-100 blur-2xl transition duration-500" />
+
+                  <div className="relative">
+                    <h3 className="text-3xl font-bold text-transparent bg-clip-text  px-5 py-4 bg-gradient-to-r from-[#FF9933] to-[#138808] mb-2">
+                      {item.value}
+                    </h3>
+                    <p className="text-sm text-gray-400">
+                      {item.title}
+                    </p>
                   </div>
-                  <div className='item_value shrink text-sm font-normal text-grey mb-2 dark:text-white/50'>
-                    {item.Progress}%
-                  </div>
-                  <div className='relative h-1 w-full bg-primary/30 rounded-md'>
-                    <div
-                      className='progress absolute left-0 top-0 bottom-0 h-full bg-primary rounded-md duration-100 ease-in-out'
-                      style={{ width: `${item.Progress}%` }}></div>
-                  </div>
+
                 </div>
               ))}
-            </div> */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 text-center">
-  {leadStats.map((item, index) => (
-    <div key={index} className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-      <h3 className="text-3xl font-bold text-primary mb-2">
-        {item.value}
-      </h3>
-      <p className="text-sm text-gray-600 dark:text-gray-400">
-        {item.title}
-      </p>
-    </div>
-  ))}
-</div>
+            </div>
+
           </div>
         </div>
       </div>

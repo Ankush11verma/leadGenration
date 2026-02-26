@@ -4,154 +4,115 @@ import { getImgPath } from '@/utils/image'
 
 const Contactform = () => {
   return (
-    // <section className='overflow-x-hidden bg-darkmode dark:bg-darklight'>
-    <section className="overflow-x-hidden bg-[#14532D]">
-      <div className='container mx-auto max-w-6xl px-4'>
-        <div className='grid md:grid-cols-12 grid-cols-1 md:gap-7 gap-0'>
-          <div
-            className='row-start-1 col-start-1 row-end-2 md:col-end-7 col-end-12'
-            data-aos='fade-left'
-            data-aos-delay='200'
-            data-aos-duration='1000'>
-            <div className='flex gap-2 items-center justify-start'>
-              <span className='w-3 h-3 rounded-full bg-success'></span>
-              <span className='font-medium text-sm text-white'>
-                build everything
+    <section className="bg-[#0B0B0F] py-24">
+      <div className="container mx-auto max-w-6xl px-4">
+
+        <div className="grid md:grid-cols-12 grid-cols-1 md:gap-16 gap-12 items-center">
+
+          {/* LEFT SIDE */}
+          <div className="md:col-span-6">
+
+            <div className="flex gap-3 items-center mb-6">
+              <span className="w-3 h-3 rounded-full bg-[#FF9933]" />
+              <span className="text-sm tracking-wider uppercase text-[#14532D]/70">
+                Build Everything
               </span>
             </div>
-            <h2 className='sm:text-4xl text-[28px] leading-tight font-bold text-white py-12'>
-              Start Attracting High-Intent Clients Today.
+
+            <h2 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight text-[#0B3D2E] mb-10">
+              Start Attracting <span className="from-[#FF9933] to-[#138808] bg-gradient-to-r bg-clip-text text-transparent">High-Intent</span> Clients Today.
             </h2>
-            <div className='grid grid-cols-6 pb-12 border-b border-dark_border '>
-              <div className='col-span-3'>
-                <span className='text-white/50 text-lg'>Phone</span>
-                <p className='bg-transparent border-0 text-white text-lg'>
-                  +91 9915190908
+
+            <div className="grid grid-cols-2 gap-8 pb-12 border-b border-gray-200">
+              <div>
+                <span className="text-gray-500 text-sm">Phone</span>
+                <p className="text-lg mt-1 text-[#0B3D2E]">
+                  +91 7876619889
                 </p>
               </div>
-              <div className='col-span-3'>
-                <span className='text-white/50 text-lg'>Email</span>
-                <p className='bg-transparent border-0 text-white text-lg'>
-                  me@landingpro.com
+              <div>
+                <span className="text-gray-500 text-sm">Email</span>
+                <p className="text-lg mt-1 text-[#0B3D2E]">
+                  info@leadmantra.com
                 </p>
               </div>
-              <div className='col-span-6 pt-8'>
-                {/* <span className='text-white/50 text-lg'>Location</span>
-                <p className='bg-transparent border-0 text-white text-lg'>
-                  Mark Avenue, Dalls Road, New York
-                </p> */}
+            </div>
+
+            <div className="pt-12">
+              <p className="text-gray-500 pb-6 text-sm uppercase tracking-wider">
+                Trusted by
+              </p>
+
+              <div className="flex items-center flex-wrap gap-10 opacity-80">
+                <Image src={getImgPath('/images/contact/google-pay.png')} alt="Google-pay" width={100} height={20} />
+                <Image src={getImgPath('/images/contact/play-juction.png')} alt="play-juction" width={100} height={20} />
+                <Image src={getImgPath('/images/contact/stripe.png')} alt="stripe" width={100} height={20} />
+                <Image src={getImgPath('/images/contact/wise.png')} alt="wise" width={100} height={20} />
               </div>
             </div>
-            <div className='pt-12'>
-              <p className='text-white/50 pb-4 text-base'>Trusted by</p>
-              <div className='flex items-center flex-wrap md:gap-14 gap-7'>
-                <Image
-                  src={getImgPath('/images/contact/google-pay.png')}
-                  alt='Google-pay'
-                  width={100}
-                  height={20}
-                  style={{ width: 'auto', height: 'auto' }}
-                  quality={100}
-                  className='w_f max-w-28 w-full h-5'
-                />
-                <Image
-                  src={getImgPath('/images/contact/play-juction.png')}
-                  alt='play-juction'
-                  width={100}
-                  height={20}
-                  style={{ width: 'auto', height: 'auto' }}
-                  quality={100}
-                  className='w_f max-w-24 w-full h-6'
-                />
-                <Image
-                  src={getImgPath('/images/contact/stripe.png')}
-                  alt='stripe'
-                  width={100}
-                  height={20}
-                  style={{ width: 'auto', height: 'auto' }}
-                  quality={100}
-                  className='w_f max-w-14 w-full h-6'
-                />
-                <Image
-                  src={getImgPath('/images/contact/wise.png')}
-                  alt='wise'
-                  width={100}
-                  height={20}
-                  style={{ width: 'auto', height: 'auto' }}
-                  quality={100}
-                  className='w_f max-w-16 w-full h-4'
-                />
-              </div>
-            </div>
+
           </div>
-          <div
-            data-aos='fade-right'
-            data-aos-delay='200'
-            data-aos-duration='1000'
-            className="relative before:content-[''] before:absolute before:bg-[url('/images/contact/form-line.png')] before:bg-no-repeat before:w-[13rem] before:h-24 before:top-5% before:bg-contain before:left-[35%] before:z-1 before:translate-x-full lg:before:inline-block before:hidden after:content-[''] after:absolute after:bg-[url('/images/contact/from-round-line.png')] after:bg-no-repeat after:w-[6.3125rem] after:h-[6.3125rem] after:bg-contain after:top-1/2 after:-left-[25%] after:z-1 after:translate-x-1/2 after:translate-y-1/2 md:after:inline-block after:hidden md:row-start-1 row-start-2 md:col-start-8 col-start-1 row-end-2 col-end-13">
-            <div className='lg:mt-0 mt-8  bg-white dark:bg-darkmode max-w-[50rem] m-auto pt-[2.1875rem] pb-8 px-[2.375rem] rounded-md relative z-10'>
-              <h2 className='sm:text-3xl text-lg font-bold text-midnight_text mb-3 dark:text-white'>
-                Start the project
+
+          {/* RIGHT SIDE FORM */}
+          <div className="md:col-span-6">
+            <div className="
+              bg-white
+              rounded-2xl
+              shadow-[0_25px_60px_rgba(0,0,0,0.08)]
+              p-10
+              border border-gray-200
+            ">
+
+              <h2 className="text-2xl font-bold text-[#0B3D2E] mb-6">
+                Start the Project
               </h2>
-              <form className='flex w-full m-auto justify-between flex-wrap gap-4'>
-                <div className='flex gap-4'>
-                  <input
-                    className='text-midnight_text w-full text-base transition-[0.5s] bg-transparent dark:border-dark_border dark:text-white px-[0.9375rem] py-[0.830rem] border border-border border-solid focus:border-primary dark:focus:border-primary placeholder:text-grey rounded-lg focus-visible:outline-0'
-                    type='text'
-                    placeholder='First name'
-                  />
-                  <input
-                    type='text'
-                    className='text-midnight_text w-full text-base transition-[0.5s] bg-transparent dark:border-dark_border dark:text-white px-[0.9375rem] py-[0.830rem] border border-border border-solid focus:border-primary dark:focus:border-primary placeholder:text-grey rounded-lg focus-visible:outline-0'
-                    placeholder='Last name'
-                  />
-                </div>
-                <div className='w-full'>
-                  <input
-                    type='email'
-                    className='text-midnight_text w-full text-base transition-[0.5s] bg-transparent dark:border-dark_border dark:text-white px-[0.9375rem] py-[0.830rem] border border-border border-solid focus:border-primary dark:focus:border-primary placeholder:text-grey rounded-lg focus-visible:outline-0'
-                    placeholder='youremail@website.com'
-                  />
-                </div>
-                <div className='w-full'>
-                  <input
-                    className='text-midnight_text w-full text-base transition-[0.5s] bg-transparent dark:border-dark_border dark:text-white px-[0.9375rem] py-[0.830rem] border border-border border-solid focus:border-primary dark:focus:border-primary placeholder:text-grey rounded-lg focus-visible:outline-0'
-                    type='text'
-                    placeholder='Country'
-                  />
-                </div>
-                <div className='w-full'>
-                  <textarea
-                    className='text-midnight_text h-[9.375rem] w-full text-base transition-[0.5s] bg-transparent dark:border-dark_border dark:text-white px-[0.9375rem] py-[0.830rem] border! border-border border-solid! focus:border-primary dark:focus:border-primary placeholder:text-grey rounded-lg focus-visible:outline-0'
-                    placeholder='Let us know about your project'></textarea>
-                </div>
-                <div className='flex'>
-                  <input
-                    id='wp-comment-cookies-consent'
-                    name='wp-comment-cookies-consent'
-                    type='checkbox'
-                    value='yes'
-                    className="hover:opacity-1 checked:bg-primary checked:opacity-1 relative border-2 border-solid border-primary rounded-xs bg-none cursor-pointer leading-none mr-2 outline-0 p-0! align-text-top h-[1.25rem] sm:w-[1.25rem] w-[2.25rem] opacity-[0.5] before:content-[''] before:absolute before:right-1/2 before:top-1/2 before:w-1 before:h-2 before:z-2 before:-mt-[0.0625rem] before:-ml-[0.0625rem] before:-mr-[0.0625rem] before:transform before:rotate-45 before:translate-x-[-50%] before:translate-y-[-50%] dark:focus:border-primary"
-                  />
-                  <div className='text-grey dark:text-white/50'>
-                    I have read and acknowledge the{' '}
-                    <p className='text-primary inline cursor-pointer'>
-                      Terms and Conditions{' '}
-                    </p>
-                  </div>
+
+              <form className="flex flex-col gap-5">
+
+                <div className="flex gap-4">
+                  <input type="text" placeholder="First name"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#FF9933] focus:ring-2 focus:ring-[#FF9933]/20 outline-none transition-all" />
+                  <input type="text" placeholder="Last name"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#FF9933] focus:ring-2 focus:ring-[#FF9933]/20 outline-none transition-all" />
                 </div>
 
-                {/* px-9 py-3 rounded-lg  bg-[#F97316]  hover:bg-[#EA580C]  text-white  font-semibold  transition-all duration-300  hover:shadow-xl hover:shadow-orange-500/30 */}
-                <div className='w-full'>
-                  <button
-                    className='w-full bg-[#F97316] hover:bg-[#EA580C] text-white py-3 rounded-lg'
-                    type='submit'>
-                    Submit Inquiry
-                  </button>
+                <input type="email" placeholder="youremail@website.com"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#FF9933] focus:ring-2 focus:ring-[#FF9933]/20 outline-none transition-all" />
+
+                <input type="text" placeholder="Country"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:border-[#FF9933] focus:ring-2 focus:ring-[#FF9933]/20 outline-none transition-all" />
+
+                <textarea placeholder="Let us know about your project"
+                  className="w-full h-36 px-4 py-3 border border-gray-200 rounded-xl focus:border-[#FF9933] focus:ring-2 focus:ring-[#FF9933]/20 outline-none transition-all" />
+
+                <div className="flex items-center gap-3 text-sm text-gray-600">
+                  <input type="checkbox" className="accent-[#FF9933] w-4 h-4" />
+                  <span>
+                    I agree to the <span className="text-[#FF9933] cursor-pointer">Terms & Conditions</span>
+                  </span>
                 </div>
+
+                <button
+                  type="submit"
+                  className="
+                    w-full
+                    py-4
+                    rounded-xl
+                    bg-gradient-to-r from-[#FF9933] to-[#138808]
+                    text-white
+                    font-semibold
+                    transition-all duration-300
+                    hover:scale-[1.02]
+                    hover:shadow-[0_15px_40px_rgba(249,115,22,0.35)]
+                  "
+                >
+                  Submit Inquiry
+                </button>
+
               </form>
             </div>
           </div>
+
         </div>
       </div>
     </section>
